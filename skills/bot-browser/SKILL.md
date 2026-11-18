@@ -78,6 +78,7 @@ Run `agent-desktop skills get desktop` once per session. Headless by default;
   `img[alt^="Generated image"]` exists (1–2 min). Download it from the image
   viewer's "Download" button.
 - ChatGPT: in a fresh chat `press Enter` sometimes does not send; click the send button with `eval` (`element.click()`). Two agents sharing `--session bot` end up typing into each other's tab: give each job its own session name (`--session <job>`) on the same port 9333.
+- Parallel agents with separate `--session` names still share the browser's active tab: one agent's commands can land in another's tab (text typed into the wrong ChatGPT chat). Pin your tab with `tab <targetId>` before every command, send each prompt in one step, and check the URL and attachments before sending.
 - ChatGPT attachments: `upload` to the *last* `input[type=file]` that is
   `multiple` with no `accept` (the others belong to other widgets and silently
   do nothing). The composer's "Remove <file>" buttons are hover-only: click them
