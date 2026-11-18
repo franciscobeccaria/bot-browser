@@ -13,8 +13,11 @@ export async function alive() {
 
 export function pid() {
   try {
-    const out = execFileSync("pgrep", ["-f", "--", `--user-data-dir=${PROFILE}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-    return Number(out.trim().split("\n")[0]) || null;
+    // The main browser process only: helpers (renderer, GPU) carry --type= and
+    // are not GUI apps, so hide/show on their pid silently fails.
+    const out = execFileSync("ps", ["-axo", "pid=,command="], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const line = out.split("\n").find((l) => l.includes(`--user-data-dir=${PROFILE}`) && !l.includes("--type="));
+    return line ? Number(line.trim().split(/\s+/)[0]) || null : null;
   } catch { return null; }
 }
 
