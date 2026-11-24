@@ -98,6 +98,7 @@ Run `agent-desktop skills get desktop` once per session. Headless by default;
   main tweet by the video id in the `<video>` poster and `ffmpeg -i <m3u8> -c
   copy out.mp4`. No cookies needed.
 
+- ChatGPT (nov 2026): `#prompt-textarea` and `[data-testid=send-button]` may be missing; use `[contenteditable=true]` and `button[aria-label=Send]`. `fill` APPENDS to a leftover new-chat draft, so before each prompt clear it with `eval` (`t.focus(); document.execCommand("selectAll"); document.execCommand("delete")`) and check `innerText.length` matches your prompt before sending.
 - ChatGPT images: the thread only renders the images of its visible turns; every image of the chat (also older ones) is in the right-side "Outputs" panel ("Show N more"). Grab them with `eval` fetching each `img.src` blob into a canvas `toDataURL`.
 - X profile tabs (`/with_replies`, posts) can stop paginating at ~10 items no matter how you scroll; search (`from:<user> word`) does not index replies either. Ask the user for the status URL.
 - Google Cloud console: many CDP clicks (ref or `mouse`) are silently ignored and `cfc-select` dropdowns won't open; `eval` with `element.click()` works (also on `[role=option]`), and prefer `gcloud` when a command exists. `download` of "Descargar JSON" failed with os error 35.
