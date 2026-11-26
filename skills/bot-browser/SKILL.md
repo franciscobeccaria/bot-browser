@@ -105,6 +105,7 @@ Run `agent-desktop skills get desktop` once per session. Headless by default;
 - Google Cloud console: many CDP clicks (ref or `mouse`) are silently ignored and `cfc-select` dropdowns won't open; `eval` with `element.click()` works (also on `[role=option]`), and prefer `gcloud` when a command exists. `download` of "Descargar JSON" failed with os error 35.
 - Search Console: `fill` in the "Inspeccionar cualquier URL" box never submits and the onboarding popups cover inputs; click the box, `keyboard type` the URL, `press Enter`. On a domain property (`sc-domain:`) the sitemap field needs the full URL (`https://site/sitemap.xml`), a bare `sitemap.xml` gives "Dirección de sitemap no válida".
 - TinyLaunch: "Schedule Free Launch" opens a full-screen "Last chance to upgrade" modal; the launch is only saved after clicking "Continue with free launch" there (Close discards it). Date cards often ignore the first CDP click; `element.click()` via `eval` works.
+- Google Drive (nov 2026): CDP clicks on "Nuevo" and row actions are ignored; open menus by dispatching pointerdown/mousedown/pointerup/mouseup/click via `eval`. To upload, override `HTMLInputElement.prototype.click` to capture the file input Drive creates for "Subir archivo" (give it an id, append it to body), then `upload "#id" <file>`. The share dialog still did not open this way: ask the user to set "Cualquier persona con el enlace".
 
 ## Rules
 
