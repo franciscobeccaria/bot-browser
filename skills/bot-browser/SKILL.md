@@ -108,6 +108,9 @@ Run `agent-desktop skills get desktop` once per session. Headless by default;
 - Google Drive (nov 2026): CDP clicks on "Nuevo" and row actions are ignored; open menus by dispatching pointerdown/mousedown/pointerup/mouseup/click via `eval`. To upload, override `HTMLInputElement.prototype.click` to capture the file input Drive creates for "Subir archivo" (give it an id, append it to body), then `upload "#id" <file>`. The share dialog still did not open this way: ask the user to set "Cualquier persona con el enlace".
 - LinkedIn messaging (dic 2026): CDP clicks on "Send" (ref or `button.msg-form__send-button`) are silently ignored; after `fill` in the composer, `press Enter` sends. Check the composer is empty and the message shows in the thread.
 
+- `agent-browser tab <CDP id>` fails ("No tab with label"): tabs are labelled `t1`, `t2`… Run `tab` first, pick the label by URL, then `tab tN`; otherwise `open` navigates whatever tab is active (dic 2026: it replaced a ChatGPT chat).
+- Google Tasks (dic 2026): the page's `innerText` skips the tasks; read `textContent` of `[role=listitem]` (full text plus notes; completed ones show "No completada").
+
 ## Rules
 
 - **Read by default.** Sending, posting, buying, deleting, or changing account
